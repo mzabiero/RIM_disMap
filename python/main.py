@@ -2,8 +2,9 @@ import os
 from argparse import ArgumentParser
 import sys
 
-import image_io
+from imgIO import imgIO
 import imgPreproc
+from python import gui
 def main(argv=None):
     # FLAGS
     IS_GUI = True
@@ -25,7 +26,7 @@ def main(argv=None):
     projRoot = os.path.dirname(os.path.abspath(__file__))
     imgLPath, imgRPath, outPath = os.path.join(projRoot, args.left_img), os.path.join(projRoot, args.right_img), os.path.join(projRoot, args.out_path)
 
-    imgL, imgR = image_io.IO([imgLPath, imgRPath], outPath).load_raw_images()
+    imgL, imgR = imgIO([imgLPath, imgRPath], outPath).load_raw_images()
     print(f"Loaded images: {args.left_img} and {args.right_img}")
     if IS_GUI:
         gui.show_image(imgL, row=0, col=0, title="Left")
@@ -36,15 +37,15 @@ def main(argv=None):
     if IS_GUI:
             gui.show_image(imgL_gray, row=0, col=1, title="Left")
             gui.show_image(imgR_gray, row=1, col=1, title="Right")
-            gui.show()
     # PROCESSING
 
     # SAVING 
-    image_io.IO([imgLPath, imgRPath], outPath).save_image(imgL, "left_image.png")
-    image_io.IO([imgLPath, imgRPath], outPath).save_image(imgR, "right_image.png")
+    imgIO([imgLPath, imgRPath], outPath).save_image(imgL, "left_image.png")
+    imgIO([imgLPath, imgRPath], outPath).save_image(imgR, "right_image.png")
     print("Disparity map generation completed")
 
-
+    if IS_GUI:  
+        gui.show()
 
 if __name__  == "__main__":
-    sys.exit(main())
+    main()

@@ -1,7 +1,7 @@
 import os
 import cv2
 
-class IO:
+class imgIO:
     def __init__(self, inPaths, outPath):
         self.inPaths = inPaths
         self.outPath = outPath
