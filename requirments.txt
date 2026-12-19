@@ -1,3 +1,7 @@
 numpy
 opencv-python
 matplotlib
+open3d
+ai2thor
+pyyaml
+typeguard
