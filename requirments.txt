@@ -5,3 +5,6 @@ open3d
 ai2thor
 pyyaml
 typeguard
+nanobind
+cmake
+ninja
